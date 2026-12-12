@@ -1,0 +1,54 @@
+# Governed AP stack (run from the repo root):
+#   docker compose -f docker-compose.yml up --build
+# Keycloak (human identity) · OPA (policy) · Vault (secrets) · LiteLLM (model governance: budgets,
+# fallbacks, logging) · AP API. Dev-mode settings only: change every password before any real use.
+services:
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.0
+    command: start-dev --import-realm
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin
+    volumes: ["./governance/keycloak-realm.json:/opt/keycloak/data/import/realm.json:ro"]
+    ports: ["8081:8080"]
+
+  opa:
+    image: openpolicyagent/opa:latest-static
+    command: run --server --addr=0.0.0.0:8181 /policy
+    volumes: ["./policy:/policy:ro"]
+    ports: ["8181:8181"]
+
+  vault:
+    image: hashicorp/vault:1.17
+    cap_add: [IPC_LOCK]
+    environment:
+      VAULT_DEV_ROOT_TOKEN_ID: dev-root-token
+      VAULT_DEV_LISTEN_ADDRESS: 0.0.0.0:8200
+    ports: ["8200:8200"]
+
+  litellm:
+    image: ghcr.io/berriai/litellm:main-stable
+    command: --config /app/config.yaml --port 4000
+    env_file: .env
+    volumes: ["./governance/litellm-config.yaml:/app/config.yaml:ro"]
+    ports: ["4000:4000"]
+
+  ap-api:
+    build: {context: ., dockerfile: Dockerfile}
+    environment:
+      LLM_PROVIDER: litellm
+      LLM_MODEL: ap-extractor           # model alias defined in LiteLLM, not a vendor model name
+      GATEWAY_BASE_URL: http://litellm:4000
+      GATEWAY_API_KEY: ${LITELLM_MASTER_KEY:-sk-litellm-dev}
+      OPA_URL: http://opa:8181
+      KEYCLOAK_URL: http://keycloak:8080
+      KEYCLOAK_PUBLIC_URL: http://localhost:8081
+      KEYCLOAK_REALM: bank
+      VAULT_ADDR: http://vault:8200
+      VAULT_TOKEN: dev-root-token
+      AUDIT_LOG_PATH: /data/audit.log.jsonl
+    volumes: ["apdata:/data"]
+    ports: ["8080:8080"]
+    depends_on: [keycloak, opa, litellm, vault]
+volumes:
+  apdata: {}

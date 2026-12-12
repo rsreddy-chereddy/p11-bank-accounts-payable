@@ -1,0 +1,16 @@
+{
+  "vendors": {
+    "V100": {"name": "Acme Office Supplies Pvt Ltd", "gstin": "29ABCDE1234F1Z5", "bank_account": "50100012345678", "ifsc": "HDFC0000123", "status": "active"},
+    "V200": {"name": "Globex IT Services LLP", "gstin": "27AAACG9876K1Z2", "bank_account": "001234567890", "ifsc": "ICIC0000456", "status": "active"},
+    "V300": {"name": "Blocked Vendor Co", "gstin": "07AAACB1111L1Z9", "bank_account": "999988887777", "ifsc": "SBIN0000789", "status": "blocked"}
+  },
+  "purchase_orders": {
+    "PO-5001": {"vendor_id": "V100", "lines": [{"sku": "PAPER-A4", "qty": 200, "unit_price": 250.0}], "currency": "INR"},
+    "PO-5002": {"vendor_id": "V200", "lines": [{"sku": "LAPTOP-SVC", "qty": 10, "unit_price": 45000.0}], "currency": "INR"}
+  },
+  "goods_receipts": {
+    "PO-5001": [{"sku": "PAPER-A4", "qty_received": 200}],
+    "PO-5002": [{"sku": "LAPTOP-SVC", "qty_received": 8}]
+  },
+  "paid_invoices": [{"vendor_id": "V100", "invoice_no": "INV-0099", "amount": 12000.0}]
+}

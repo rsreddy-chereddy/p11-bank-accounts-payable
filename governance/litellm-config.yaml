@@ -1,0 +1,23 @@
+# Model governance through the LiteLLM proxy: one alias, approved models only, fallback, budget, logging.
+model_list:
+  - model_name: ap-extractor
+    litellm_params:
+      model: openai/gpt-4o-mini
+      api_key: os.environ/OPENAI_API_KEY
+  - model_name: ap-extractor-fallback
+    litellm_params:
+      model: gemini/gemini-2.0-flash
+      api_key: os.environ/GEMINI_API_KEY
+
+router_settings:
+  fallbacks: [{"ap-extractor": ["ap-extractor-fallback"]}]
+  num_retries: 2
+  timeout: 30
+
+litellm_settings:
+  max_budget: 50            # USD per budget period for the whole proxy
+  budget_duration: 30d
+  drop_params: true
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY

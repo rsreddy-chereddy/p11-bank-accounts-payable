@@ -1,0 +1,25 @@
+{
+  "realm": "bank",
+  "enabled": true,
+  "roles": {"realm": [
+    {"name": "ap_clerk"}, {"name": "ap_manager"}, {"name": "cfo"}, {"name": "auditor"}, {"name": "fraud_review"}
+  ]},
+  "clients": [{
+    "clientId": "ap-api",
+    "publicClient": true,
+    "directAccessGrantsEnabled": true,
+    "redirectUris": ["http://localhost:8080/*"],
+    "protocolMappers": [{
+      "name": "audience", "protocol": "openid-connect", "protocolMapper": "oidc-audience-mapper",
+      "config": {"included.client.audience": "ap-api", "access.token.claim": "true"}
+    }]
+  }],
+  "users": [
+    {"username": "clerk1", "enabled": true, "credentials": [{"type": "password", "value": "clerk1-dev"}], "realmRoles": ["ap_clerk"]},
+    {"username": "mgr1", "enabled": true, "credentials": [{"type": "password", "value": "mgr1-dev"}], "realmRoles": ["ap_manager"]},
+    {"username": "mgr2", "enabled": true, "credentials": [{"type": "password", "value": "mgr2-dev"}], "realmRoles": ["ap_manager"]},
+    {"username": "cfo1", "enabled": true, "credentials": [{"type": "password", "value": "cfo1-dev"}], "realmRoles": ["cfo"]},
+    {"username": "auditor1", "enabled": true, "credentials": [{"type": "password", "value": "auditor1-dev"}], "realmRoles": ["auditor"]},
+    {"username": "fraud1", "enabled": true, "credentials": [{"type": "password", "value": "fraud1-dev"}], "realmRoles": ["fraud_review"]}
+  ]
+}

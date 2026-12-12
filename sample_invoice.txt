@@ -1,0 +1,11 @@
+TAX INVOICE
+Acme Office Supplies Pvt Ltd    GSTIN: 29ABCDE1234F1Z5
+Invoice No: INV-0101     Date: 20-11-2026     PO Ref: PO-5001
+Bill to: Example Bank Ltd, Bengaluru
+
+SKU        Description          Qty    Unit price    Amount
+PAPER-A4   A4 copier paper      200    250.00        50,000.00
+                                        Subtotal      50,000.00
+                                        GST 18%        9,000.00
+                                        TOTAL         59,000.00
+Pay to: A/c 50100012345678  IFSC HDFC0000123
